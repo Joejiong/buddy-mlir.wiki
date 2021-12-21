@@ -1,7 +1,8 @@
 add 2 pass
-[-] transfer to matmul
-[-] vectorization
-[-] rvv support
+- [x] transfer to matmul
+- [x] vectorization
+- [x] rvv support
+
 ```
 ./bin/buddy-opt ../examples/ConvOpt/pointwise_conv2d_nhwc_filter_hwcf.mlir -pointwise-conv-vectorization --print-ir-before-all
 // -----// IR Dump Before {anonymous}::PointwiseConvVectorizationPass //----- //
