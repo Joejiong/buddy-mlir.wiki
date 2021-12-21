@@ -1,3 +1,4 @@
+```
 ./bin/buddy-opt ../examples/ConvOpt/pointwise_conv2d_nhwc_filter_hwcf.mlir -pointwise-conv-vectorization --print-ir-before-all
 // -----// IR Dump Before {anonymous}::PointwiseConvVectorizationPass //----- //
 module  {
@@ -20,3 +21,4 @@ module  {
     return %5 : tensor<1x4x5x7xf32>
   }
 }
+```
