@@ -1,5 +1,6 @@
 ```
-> /Workspace/buddy-mlir/llvm/build/bin/mlir-opt PointwiseConv2DNhwcHwcf.mlir -convert-linalg-to-loops                #map = affine_map<(d0, d1) -> (d0 + d1)>
+> /Workspace/buddy-mlir/llvm/build/bin/mlir-opt PointwiseConv2DNhwcHwcf.mlir -convert-linalg-to-loops                
+#map = affine_map<(d0, d1) -> (d0 + d1)>
 module  {
   func @pointwise_conv_2d_nhwc_hwcf(%arg0: memref<?x?x?x?xf32>, %arg1: memref<1x1x?x?xf32>, %arg2: memref<?x?x?x?xf32>) {
     %c0 = arith.constant 0 : index
@@ -38,7 +39,8 @@ module  {
 }
 ```
 ```
-> /Workspace/buddy-mlir/llvm/build/bin/mlir-opt PointwiseConv2DNhwcHwcf.mlir --convert-linalg-to-affine-loops        #map = affine_map<(d0, d1) -> (d0 + d1)>
+> /Workspace/buddy-mlir/llvm/build/bin/mlir-opt PointwiseConv2DNhwcHwcf.mlir --convert-linalg-to-affine-loops        
+#map = affine_map<(d0, d1) -> (d0 + d1)>
 module  {
   func @pointwise_conv_2d_nhwc_hwcf(%arg0: memref<?x?x?x?xf32>, %arg1: memref<1x1x?x?xf32>, %arg2: memref<?x?x?x?xf32>) {
     %c0 = arith.constant 0 : index
