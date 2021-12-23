@@ -8,9 +8,9 @@ TODO problems:
 ```
 solved with 4 index.
 ```
-
 #map0 = affine_map<(d0) -> (d0)>
 #map1 = affine_map<(d0) -> (d0 ceildiv 256)>
+module  {
   func @pointwise_conv_2d_nhwc_hwcf(%input: memref<?x?x?x?xf32>, %filter: memref<?x?x?x?xf32>, %output: memref<?x?x?x?xf32>) {
     %c0 = arith.constant 0 : index
     %c1 = arith.constant 1 : index
@@ -61,7 +61,5 @@ solved with 4 index.
     }
     return
   }
-
-
-
+}
 ```
