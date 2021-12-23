@@ -1,7 +1,8 @@
 TODO problems:
 - [x] map kc to map0
 - [x] error: 'affine.vector_load' op affine map num results must equal memref rank
-                        %6 = affine.vector_load %input[%on, 0+%oh, 0+%ow_256*256] : memref<?x?x?x?xf32>, vector<256xf32>
+                        %6 = affine.vector_load %input[%on, 0+%oh, 0+%ow_256*256] : memref<?x?x?x?xf32>, vector<256xf32> 
+solved with 4 index.
 ```
 #map0 = affine_map<(d0) -> (d0)>
 #map1 = affine_map<(d0) -> (d0 ceildiv 256)>
