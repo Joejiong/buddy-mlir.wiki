@@ -1,16 +1,15 @@
-```
 #map0 = affine_map<(d0) -> (d0)>
 #map1 = affine_map<(d0) -> (d0 ceildiv 256)>
 module  {
-  func @pointwise_conv_2d_nhwc_hwcf(%input: memref<?x?x?x?xf32>, %filter: memref<?x?x?x?xf32>, %output: memref<?x?x?x?xf32>) {
+  func @pointwise_conv_2d_nhwc_hwcf(%input: memref<?x?x?x?xf32>, %filter: memref<1x1x?x?xf32>, %output: memref<?x?x?x?xf32>) {
     %c0 = arith.constant 0 : index
     %c1 = arith.constant 1 : index
     %c2 = arith.constant 2 : index
     %c3 = arith.constant 3 : index
     
-    %KH = memref.dim %filter, %c0 : memref<?x?x?x?xf32> // FH
-    %KW = memref.dim %filter, %c1 : memref<?x?x?x?xf32> // FW
-    %KC = memref.dim %filter, %c2 : memref<?x?x?x?xf32> // FC
+    %KH = memref.dim %filter, %c0 : memref<1x1x?x?xf32> // FH
+    %KW = memref.dim %filter, %c1 : memref<1x1x?x?xf32> // FW
+    %KC = memref.dim %filter, %c2 : memref<1x1x?x?xf32> // FC
     
     %ON = memref.dim %output, %c1 : memref<?x?x?x?xf32> // ON
     %OH = memref.dim %output, %c1 : memref<?x?x?x?xf32> // OH
@@ -18,7 +17,7 @@ module  {
 
     %OF = memref.dim %output, %c2 : memref<?x?x?x?xf32> // OF
 
-    affine.for %on = #map0(%c0) to #map(%ON) {           // on : 0-on(batch)
+    affine.for %on = #map0(%c0) to #map0(%ON) {           // on : 0-on(batch)
 
         affine.for %of = #map0(%c0) to #map0(%OF) {          // of : 0-of
 
@@ -28,7 +27,7 @@ module  {
                     
                     affine.for %ow_256 = #map0(%c0) to #map1(%OW) { // a6 : 0-up[ow/256]
                         // f4 = vector.load(filter[fh,fw,?fc,of]) (对于所有kc只有一个值of)
-                        %4 = affine.vector_load %filter[0, 0, %kc, %of] : memref<1x1x?x?xf32>, vector<1xf32> 	
+                        %4 = affine.vector_load %filter[0,0,%kc,%of] : memref<1x1x?x?xf32>, vector<1xf32> 	
 
                         // vec.bcast(vector.load(filter[fh,fw,kc,of])) 1-256
                         %5 = vector.broadcast %4 : vector<1xf32> to vector<256xf32>
@@ -54,5 +53,3 @@ module  {
   }
 }
 
-
-```
