@@ -2,7 +2,7 @@ TODO problems:
 - [x] map kc to map0
 - [x] error: 'affine.vector_load' op affine map num results must equal memref rank
                         %6 = affine.vector_load %input[%on, 0+%oh, 0+%ow_256*256] : memref<?x?x?x?xf32>, vector<256xf32> 
-- [x] entry point notfound with:
+- [ ] entry point notfound with:
 ```
 /Workspace/buddy-mlir/llvm/build/bin/mlir-opt 7_loop_pw_conv_vec_template.mlir -convert-linalg-to-loops -convert-linalg-to-llvm -lower-affine -convert-scf-to-std -convert-vector-to-llvm --convert-memref-to-llvm -convert-std-to-llvm -reconcile-unrealized-casts | /Workspace/buddy-mlir/llvm/build/bin/mlir-cpu-runner -e main -entry-point-result=void -shared-libs=/Workspace/buddy-mlir/llvm/build/lib/libmlir_runner_utils.so
 ```
