@@ -11,6 +11,7 @@ module  {
     linalg.fill(%f, %buf) : f32, memref<?x?x?x?xf32>
     return %buf : memref<?x?x?x?xf32>
   }
+
   func @pw_cbsm_conv2d_outer_func_tensor(%input: tensor<?x?x?x?xf32>, %filter: tensor<?x?x?x?xf32>) -> %output: tensor<?x?x?x?xf32> {
     %c0 = arith.constant 0 : index
     %c1 = arith.constant 1 : index
@@ -27,12 +28,12 @@ module  {
 
     %OF = tensor.dim %output, %c2 : tensor<?x?x?x?xf32> // OF
     
-    // out for adds out_adds_kc_tmp <1,OH,OW,1>
+    // -1. out for adds out_adds_kc_tmp <1,OH,OW,1>
     %output = arith.constant dense<0> : tensor<%ONx%OHx%OWx%OFxf32>
 
     affine.for %on = #map0(%c0) to #map0(%ON) {           // on : 0-on(batch)
         affine.for %of = #map0(%c0) to #map0(%OF) {          // of : 0-of
-            // out for adds out_adds_kc_tmp <1,OH,OW,1>
+            // 0. out for adds out_adds_kc_tmp <1,OH,OW,1>
             %out_adds_kc_tmp = arith.constant dense<0> : tensor<%ONx%OHx%OWx%OFxf32>
             affine.for %kc = #map0(%c0) to #map0(%KC) {          // kc : 0-kc (need to add)
                 // 1. init kc_out_tmp[OH,OW]
@@ -45,10 +46,11 @@ module  {
                 // 3. call conv_2d
                 call @conv_2d(%input_inner, %filter_inner, %output_inner) : (tensor<?x?xf32>, tensor<?x?xf32>, tensor<?x?xf32>) -> tensor<?x?xf32>
                 // 4. accmulate all kc with elementwise add to one of tensor
-                %out_adds_kc_tmp =+ %output_inner
+                // %out_adds_kc_tmp =+ %output_inner
+                %out_adds_kc_tmp arith.addf %output_inner, %out_adds_kc_tmp : tensor<?x?xf32>
             }
             // 5. insert added kc_out to one layer of real output using: output.insert_stride_slice 
-            %output = tensor.insert_slice %out_adds_kc_tmp %into %output[%on,0,0,%of][1,%OH,%OW,1][1,1,1,1] : tensor<%OHx%OWxf32> into tensor<%ONx%OHx%OWxOFxf32>
+            %output = tensor.insert_slice %out_adds_kc_tmp %into %output[%on,0,0,%of][1,%OH,%OW,1][1,1,1,1] : tensor<?x?xf32> into tensor<?x?x?x?xf32>
         }
     }
     return %output
