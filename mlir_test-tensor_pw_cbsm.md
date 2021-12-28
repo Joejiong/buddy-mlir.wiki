@@ -3,7 +3,7 @@
 #map1 = affine_map<(d0) -> (d0 ceildiv 256)>
 module  {
 
-// func private @print_memref_f32(memref<*xf32>)
+  // func private @print_memref_f32(memref<*xf32>)
   func private @print_memref_f32(tensor<*xf32>) -> ()
 
   // Creates and returns 4-D buffer of size (%s1, %s2, %s3, %s4) filled with the value %f
