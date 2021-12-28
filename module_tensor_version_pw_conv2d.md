@@ -36,19 +36,24 @@ module  {
             // 0. out for adds out_adds_kc_tmp <1,OH,OW,1>
             %out_adds_kc_tmp = arith.constant dense<0> : tensor<%ONx%OHx%OWx%OFxf32>
             affine.for %kc = #map0(%c0) to #map0(%KC) {          // kc : 0-kc (need to add)
+                
                 // 1. init kc_out_tmp[OH,OW]
                 %output_inner = arith.constant dense<0> : tensor<%OHx%OWxf32>
+                
                 // 2. silce input for cbsm
                 // input_inner = input[on,:,:,kc]
                 // filter_inner = filter[0,0,kc,of]
                 %input_inner = tensor.extract_slice %input[%on,0,0,%kc][1,%OH,%OW,1][1,1,1,1] : tensor<?x?x?x?xf32> to tensor<?x?xf32>
                 %filter_inner = tensor.extract_slice %filter[0,0,%kc,%of][1,1,1,1][1,1,1,1] : tensor<?x?x?x?xf32> to tensor<?x?xf32>
+                
                 // 3. call conv_2d
                 call @conv_2d(%input_inner, %filter_inner, %output_inner) : (tensor<?x?xf32>, tensor<?x?xf32>, tensor<?x?xf32>) -> tensor<?x?xf32>
+                
                 // 4. accmulate all kc with elementwise add to one of tensor
                 // %out_adds_kc_tmp =+ %output_inner
                 %out_adds_kc_tmp arith.addf %output_inner, %out_adds_kc_tmp : tensor<?x?xf32>
             }
+            
             // 5. insert added kc_out to one layer of real output using: output.insert_stride_slice 
             %output = tensor.insert_slice %out_adds_kc_tmp %into %output[%on,0,0,%of][1,%OH,%OW,1][1,1,1,1] : tensor<?x?xf32> into tensor<?x?x?x?xf32>
         }
