@@ -1,5 +1,5 @@
 ```
-func @pw_cbsm_conv2d_outer_func_tensor(%input: tensor<?x?x?x?xf32>, %filter: tensor<?x?x?x?xf32>) -> %output: tensor<?x?x?x?xf32> {
+  func @pw_cbsm_conv2d_outer_func_tensor(%input: tensor<?x?x?x?xf32>, %filter: tensor<?x?x?x?xf32>) -> %output: tensor<?x?x?x?xf32> {
     %c0 = arith.constant 0 : index
     %c1 = arith.constant 1 : index
     %c2 = arith.constant 2 : index
@@ -40,5 +40,14 @@ func @pw_cbsm_conv2d_outer_func_tensor(%input: tensor<?x?x?x?xf32>, %filter: ten
         }
     }
     return %output
+  }
+
+  func @conv_2d_tensor(%input:  tensor<?x?xi32>,
+               %filter: tensor<?x?xi32>,
+               %output: tensor<?x?xi32>) -> tensor<?x?xi32> {
+    %0 = linalg.conv_2d
+      ins  (%input, %filter: tensor<?x?xi32>, tensor<?x?xi32>)
+      outs (%output: tensor<?x?xi32>) -> tensor<?x?xi32>
+    return %0 : tensor<?x?xi32>
   }
 ```
