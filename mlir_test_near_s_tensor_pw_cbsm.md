@@ -1,7 +1,8 @@
 ```
 /Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_first.mlir \
+    --tosa-to-linalg \
     -resolve-shaped-type-result-dims \
-    -canonicalize \
+    --canonicalize \
     -linalg-bufferize \
     -std-bufferize \
     -tensor-constant-bufferize \
