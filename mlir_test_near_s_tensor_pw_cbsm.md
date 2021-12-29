@@ -1,5 +1,7 @@
 ```
 /Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_first.mlir \
+    -resolve-shaped-type-result-dims \
+    -canonicalize \
     -linalg-bufferize \
     -std-bufferize \
     -tensor-constant-bufferize \
