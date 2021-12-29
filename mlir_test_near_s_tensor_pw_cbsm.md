@@ -1,9 +1,8 @@
 ```
 /Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_first.mlir \
-    --tosa-to-linalg \
-    -linalg-comprehensive-module-bufferize \
-    -resolve-shaped-type-result-dims \
     -canonicalize \
+    -cse \
+    -linalg-comprehensive-module-bufferize \
     -linalg-bufferize \
     -std-bufferize \
     -tensor-constant-bufferize \
@@ -11,9 +10,10 @@
     -func-bufferize \
     -finalizing-bufferize \
     -buffer-deallocation \
-    -convert-linalg-to-loops \
-    -convert-linalg-to-llvm \
     -lower-affine \
+    -convert-linalg-to-loops \
+    -canonicalize \
+    -convert-linalg-to-llvm \
     -convert-scf-to-std \
     -convert-vector-to-llvm \
     --convert-memref-to-llvm \
@@ -22,6 +22,10 @@
     -e main \
     -entry-point-result=void \
     -shared-libs=/Workspace/buddy-mlir/llvm/build/lib/libmlir_runner_utils.so
+```
+
+```
+-canonicalize -cse -linalg-comprehensive-module-bufferize -buffer-deallocation -convert-vector-to-scf -lower-affine -convert-linalg-to-loops -canonicalize -convert-scf-to-std -convert-vector-to-llvm -convert-memref-to-llvm -convert-std-to-llvm -reconcile-unrealized-casts 
 ```
 ```
 #map0 = affine_map<(d0) -> (d0)>
