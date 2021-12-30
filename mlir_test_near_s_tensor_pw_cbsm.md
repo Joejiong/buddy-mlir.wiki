@@ -2,7 +2,6 @@
 /Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_first.mlir \
     -canonicalize \
     -cse \
-    -linalg-comprehensive-module-bufferize \
     -linalg-bufferize \
     -std-bufferize \
     -tensor-constant-bufferize \
