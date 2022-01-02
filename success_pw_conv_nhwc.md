@@ -1,5 +1,5 @@
 ```
-root@ebe2d30121e5:/Workspace/pw_mlir_test
+root@xxxxx:/Workspace/pw_mlir_test
 > /Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_first.mlir \
     -canonicalize \
     -cse \
