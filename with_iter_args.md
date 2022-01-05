@@ -420,3 +420,27 @@ module  {
     -entry-point-result=void \
     -shared-libs=/Workspace/buddy-mlir/llvm/build/lib/libmlir_runner_utils.so
 ```
+```
+/Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_third.mlir \
+    -convert-elementwise-to-linalg \
+    -linalg-bufferize \
+    -convert-linalg-to-loops \
+    -lower-affine \
+    -convert-vector-to-scf \
+    -convert-scf-to-std \
+    -func-bufferize \
+    -tensor-constant-bufferize \
+    -tensor-bufferize \
+    -std-bufferize \
+    -finalizing-bufferize \
+    -canonicalize \
+    -convert-linalg-to-llvm \
+    -convert-vector-to-llvm \
+    --convert-memref-to-llvm \
+    -convert-math-to-llvm \
+    -convert-std-to-llvm \
+    -reconcile-unrealized-casts | /Workspace/buddy-mlir/llvm/build/bin/mlir-cpu-runner \
+    -e main \
+    -entry-point-result=void \
+    -shared-libs=/Workspace/buddy-mlir/llvm/build/lib/libmlir_runner_utils.so
+```
