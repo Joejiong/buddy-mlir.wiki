@@ -15,6 +15,7 @@
     -canonicalize \
     -convert-linalg-to-llvm \
     -convert-vector-to-llvm \
+    -arith-expand \
     --convert-memref-to-llvm \
     -convert-math-to-llvm \
     -convert-std-to-llvm \
@@ -390,4 +391,32 @@ module  {
     return
   }
 }
+```
+```
+/Workspace/buddy-mlir/llvm/build/bin/mlir-opt pw_third.mlir \
+    -canonicalize \
+    -cse \
+    -arith-expand \
+    -convert-elementwise-to-linalg \
+    -convert-linalg-to-loops \
+    -lower-affine \
+    -convert-scf-to-std \
+    -linalg-bufferize \
+    -func-bufferize \
+    -tensor-constant-bufferize \
+    -tensor-bufferize \
+    -std-bufferize \
+    -finalizing-bufferize \
+    -buffer-deallocation \
+    -canonicalize \
+    -convert-linalg-to-llvm \
+    -convert-vector-to-llvm \
+    --convert-memref-to-llvm \
+    -convert-math-to-llvm \
+    -convert-std-to-llvm \
+    -reconcile-unrealized-casts \
+    -verify-diagnostics | /Workspace/buddy-mlir/llvm/build/bin/mlir-cpu-runner \
+    -e main \
+    -entry-point-result=void \
+    -shared-libs=/Workspace/buddy-mlir/llvm/build/lib/libmlir_runner_utils.so
 ```
