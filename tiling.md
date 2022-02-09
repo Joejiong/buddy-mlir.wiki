@@ -1,4 +1,7 @@
- ``` 
+```
+/Workspace/buddy-mlir/llvm/build/bin/mlir-opt conv2d_call.mlir -linalg-tile="tile-sizes=2,2"
+``` 
+``` 
   #map0 = affine_map<(d0)[s0] -> (2, -d0 + s0)>
   #map1 = affine_map<(d0, d1)[s0, s1] -> (d0 * s1 + s0 + d1)>
   #map2 = affine_map<(d0)[s0, s1] -> (s0 + 1, -d0 + s0 + s1 - 1)> 
